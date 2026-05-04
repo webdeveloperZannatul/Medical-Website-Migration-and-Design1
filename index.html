@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Website Migration and Design</title>
+    <meta name="description" content="OrtoNutri is your trusted dental clinic in Valencia. Expert orthodontics, dental implants, cosmetic dentistry, and nutrition services. Book your appointment online today.">
+    <meta name="keywords" content="dentist Valencia, dental clinic Valencia, orthodontics Valencia, dental implants Valencia, teeth whitening Valencia">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#C9A962',
+                        'gold-dark': '#A88B4A',
+                        'gold-light': '#E5D4A8',
+                        black: '#1A1A1A',
+                        'gray-dark': '#2D2D2D',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #C9A962 0%, #E5D4A8 50%, #C9A962 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #C9A962 0%, #A88B4A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, rgba(255, 255, 255, 0.95) 50%, rgba(201, 169, 98, 0.05) 100%),
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .floating-whatsapp {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 100%);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C9A962;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .chat-widget {
+            transition: all 0.3s ease;
+        }
+        
+        .chat-widget.open {
+            height: 450px;
+        }
+        
+        .treatment-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .treatment-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .booking-modal {
+            backdrop-filter: blur(5px);
+        }
+        
+        .step-indicator.active {
+            background: #C9A962;
+            color: white;
+        }
+        
+        .time-slot:hover, .time-slot.selected {
+            background: #C9A962;
+            color: white;
+            border-color: #C9A962;
+        }
+    </style>
+</head>
+<body class="scroll-smooth bg-white">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-gold flex items-center justify-center">
+                        <i class="fas fa-tooth text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold text-black">Orto</span><span class="text-2xl font-bold text-gold">Nutri</span>
+                        <p class="text-xs text-gray-500 -mt-1">Dental & Nutrition Clinic</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-gold font-medium transition">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-gold font-medium transition">About</a>
+                    <a href="#treatments" class="nav-link text-gray-700 hover:text-gold font-medium transition">Treatments</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 hover:text-gold font-medium transition">Testimonials</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-gold font-medium transition">Contact</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="tel:+34961234567" class="flex items-center text-gray-600 hover:text-gold transition">
+                        <i class="fas fa-phone mr-2"></i>
+                        <span class="font-medium">+34 961 234 567</span>
+                    </a>
+                    <button onclick="openBookingModal()" class="bg-gold hover:bg-gold-dark text-white px-6 py-3 rounded-full font-semibold transition transform hover:scale-105 shadow-lg">
+                        Book Appointment
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-gold font-medium">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-gold font-medium">About</a>
+                <a href="#treatments" class="block py-2 text-gray-700 hover:text-gold font-medium">Treatments</a>
+                <a href="#testimonials" class="block py-2 text-gray-700 hover:text-gold font-medium">Testimonials</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-gold font-medium">Contact</a>
+                <button onclick="openBookingModal()" class="w-full bg-gold hover:bg-gold-dark text-white px-6 py-3 rounded-full font-semibold transition">
+                    Book Appointment
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center bg-gold/10 rounded-full px-4 py-2">
+                        <i class="fas fa-star text-gold mr-2"></i>
+                        <span class="text-gray-700 font-medium">Valencia's Premier Dental & Nutrition Clinic</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-bold text-black leading-tight">
+                        Your Smile, <br>
+                        <span class="text-gradient">Our Passion</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Experience world-class dental care combined with expert nutritional guidance. 
+                        Transform your health and confidence with OrtoNutri's comprehensive approach.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openBookingModal()" class="bg-gold hover:bg-gold-dark text-white px-8 py-4 rounded-full font-semibold text-lg transition transform hover:scale-105 shadow-xl flex items-center justify-center">
+                            <i class="fas fa-calendar-check mr-3"></i>
+                            Book Your Appointment
+                        </button>
+                        <a href="#treatments" class="border-2 border-gold text-gold hover:bg-gold hover:text-white px-8 py-4 rounded-full font-semibold text-lg transition flex items-center justify-center">
+                            <i class="fas fa-teeth mr-3"></i>
+                            Our Treatments
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-8 pt-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gold">15+</p>
+                            <p class="text-gray-600 text-sm">Years Experience</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gold">10k+</p>
+                            <p class="text-gray-600 text-sm">Happy Patients</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gold">98%</p>
+                            <p class="text-gray-600 text-sm">Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative hidden lg:block">
+                    <div class="relative">
+                        <img style="height:500px;" class="rounded-3xl shadow-2xl" alt="Happy patient at OrtoNutri" src="https://maydaydentalstaffing.com/wp-content/uploads/2025/05/The-Importance-of-Soft-Skills-in-Dental-Practices-1024x683.jpg?w=600&amp;h=700&amp;fit=crop">
+                       <!--  <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=700&fit=crop" 
+                             alt="Happy patient at OrtoNutri" 
+                             class="rounded-3xl shadow-2xl"> -->
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">Next Available</p>
+                                    <p class="text-gold font-bold">Today, 3:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-gold rounded-2xl shadow-xl p-4 text-white">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-star"></i>
+                                <span class="font-bold">4.9/5</span>
+                            </div>
+                            <p class="text-sm opacity-90">500+ Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-wider">Our Services</span>
+                <h2 class="text-4xl font-bold text-black mt-2">Comprehensive Care Solutions</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fas fa-teeth text-gold text-2xl group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-3">Orthodontics</h3>
+                    <p class="text-gray-600">Invisible aligners & traditional braces for perfect alignment</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fas fa-tooth text-gold text-2xl group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-3">Implantology</h3>
+                    <p class="text-gray-600">State-of-the-art dental implants with lifetime warranty</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fas fa-magic text-gold text-2xl group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-3">Cosmetic Dentistry</h3>
+                    <p class="text-gray-600">Veneers, whitening & smile makeovers</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fas fa-apple-alt text-gold text-2xl group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-3">Nutrition</h3>
+                    <p class="text-gray-600">Personalized nutrition plans for oral health</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img style="width:576px; height:480px;" src="https://www.qatardental.net/images/other/hero/dentists.webp?w=600&amp;h=500&amp;fit=crop" alt="OrtoNutri Clinic Interior" class="rounded-3xl shadow-2xl">
+                    <!-- <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600&h=500&fit=crop" 
+                         alt="OrtoNutri Clinic Interior" 
+                         class="rounded-3xl shadow-2xl"> -->
+                    <div class="absolute -bottom-8 -right-8 bg-gold rounded-3xl p-8 text-white shadow-xl hidden md:block">
+                        <p class="text-4xl font-bold">15+</p>
+                        <p class="text-lg">Years of Excellence</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <span class="text-gold font-semibold uppercase tracking-wider">About OrtoNutri</span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-black">
+                        Where Dental Excellence Meets <span class="text-gradient">Nutritional Wisdom</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        At OrtoNutri, we believe that optimal oral health is deeply connected to overall wellness. 
+                        Our unique approach combines cutting-edge dental treatments with personalized nutrition guidance, 
+                        ensuring comprehensive care for our patients.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-md text-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-black">Expert Team</h4>
+                                <p class="text-gray-600 text-sm">Board-certified specialists</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-microscope text-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-black">Advanced Technology</h4>
+                                <p class="text-gray-600 text-sm">Latest dental equipment</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-black">Patient-Centered</h4>
+                                <p class="text-gray-600 text-sm">Your comfort is priority</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-black">Safe & Sterile</h4>
+                                <p class="text-gray-600 text-sm">Highest hygiene standards</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center text-gold font-semibold hover:text-gold-dark transition group">
+                        Learn More About Us
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-wider">Our Team</span>
+                <h2 class="text-4xl font-bold text-black mt-2">Meet Our Specialists</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" 
+                             alt="Dr. Maria Garcia" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-black">Dr. María García</h3>
+                        <p class="text-gold font-medium">Lead Orthodontist</p>
+                        <p class="text-gray-600 text-sm mt-2">15+ years specializing in invisible aligners</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop" 
+                             alt="Dr. Carlos Rodriguez" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-black">Dr. Carlos Rodríguez</h3>
+                        <p class="text-gold font-medium">Implantology Specialist</p>
+                        <p class="text-gray-600 text-sm mt-2">Expert in advanced implant techniques</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop" 
+                             alt="Dr. Ana Martinez" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-black">Dr. Ana Martínez</h3>
+                        <p class="text-gold font-medium">Nutritionist</p>
+                        <p class="text-gray-600 text-sm mt-2">Specialized in oral-systemic health</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="treatments" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-wider">Our Treatments</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-black mt-2">Comprehensive Dental Services</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">From routine check-ups to complete smile makeovers, we offer a full range of dental and nutritional services.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Orthodontics -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&h=300&fit=crop?w=500&h=300&fit=crop" 
+                             alt="Orthodontics Treatment" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-gold text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Popular
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-teeth text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">Orthodontics</h3>
+                        <p class="text-gray-600 mb-4">Invisible aligners, traditional braces, and lingual orthodontics for all ages.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Invisalign® Certified
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Free Consultation
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Flexible Payment Plans
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('orthodontics')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Implantology -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH9psBBgue_aowZXhLJPwQeSYT0GJh1x_eBSuDBVtPLg&s?w=500&h=300&fit=crop" 
+                             alt="Dental Implants" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-tooth text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">Implantology</h3>
+                        <p class="text-gray-600 mb-4">Permanent tooth replacement with cutting-edge implant technology.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Same-Day Implants Available
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Lifetime Warranty
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>3D Planning Technology
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('implantology')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cosmetic Dentistry -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://thecaringbahdentists.com.au/wp-content/uploads/2020/06/what-is-cosmetic-dentistry.jpg?w=500&h=300&fit=crop" 
+                             alt="Cosmetic Dentistry" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-magic text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">Cosmetic Dentistry</h3>
+                        <p class="text-gray-600 mb-4">Veneers, bonding, and complete smile makeovers.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Digital Smile Design
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Premium Porcelain Veneers
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Natural-Looking Results
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('cosmetic')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Teeth Whitening -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUxZE_qS8TdIb3-X5og4WLHiyeVvlTBQriPCPt9AiyyQ&s?w=500&h=300&fit=crop" 
+                             alt="Teeth Whitening" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Quick Results
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-sun text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">Teeth Whitening</h3>
+                        <p class="text-gray-600 mb-4">Professional whitening for a brighter, more confident smile.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Up to 8 Shades Whiter
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>1-Hour Treatment
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Long-Lasting Results
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('whitening')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- General Dentistry -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://luxedentalcaremd.com/wp-content/uploads/2020/09/General-Dentistry.jpg?w=500&h=300&fit=crop" 
+                             alt="General Dentistry" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-stethoscope text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">General Dentistry</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive dental care including cleanings, fillings, and more.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Regular Check-ups
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Professional Cleanings
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Emergency Care
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('general')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Nutrition -->
+                <div class="treatment-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&h=300&fit=crop" 
+                             alt="Nutrition Services" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Unique Service
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4">
+                            <i class="fas fa-apple-alt text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-3">Nutrition</h3>
+                        <p class="text-gray-600 mb-4">Personalized nutrition plans to support oral and overall health.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Personalized Diet Plans
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Oral Health Focused
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-gold mr-2"></i>Follow-up Support
+                            </li>
+                        </ul>
+                        <button onclick="openBookingModal('nutrition')" class="w-full bg-gold hover:bg-gold-dark text-white py-3 rounded-xl font-semibold transition">
+                            Book Consultation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-gradient-to-br from-gray-900 to-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-wider">Testimonials</span>
+                <h2 class="text-4xl lg:text-5xl font-bold mt-2">What Our Patients Say</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" 
+                             alt="Patient" 
+                             class="w-14 h-14 rounded-full object-cover border-2 border-gold">
+                        <div class="ml-4">
+                            <p class="font-semibold">Laura Sánchez</p>
+                            <div class="flex text-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"My Invisalign treatment was perfect! Dr. García explained everything clearly and my new smile is exactly what I wanted. Highly recommend OrtoNutri!"</p>
+                    <p class="text-gold text-sm mt-4">Invisalign Treatment</p>
+                </div>
+                
+                <div class="testimonial-card bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" 
+                             alt="Patient" 
+                             class="w-14 h-14 rounded-full object-cover border-2 border-gold">
+                        <div class="ml-4">
+                            <p class="font-semibold">Miguel Torres</p>
+                            <div class="flex text-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"I was terrified of dental implants but Dr. Rodríguez made me feel completely at ease. The procedure was painless and my new teeth look amazing!"</p>
+                    <p class="text-gold text-sm mt-4">Dental Implants</p>
+                </div>
+                
+                <div class="testimonial-card bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" 
+                             alt="Patient" 
+                             class="w-14 h-14 rounded-full object-cover border-2 border-gold">
+                        <div class="ml-4">
+                            <p class="font-semibold">Elena Ruiz</p>
+                            <div class="flex text-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"The combination of dental care and nutrition advice has transformed my health. Dr. Martínez created a plan that fits perfectly with my lifestyle."</p>
+                    <p class="text-gold text-sm mt-4">Nutrition Consultation</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <div class="inline-flex items-center bg-white/10 rounded-full px-8 py-4">
+                    <div class="flex -space-x-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full border-2 border-gold">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full border-2 border-gold">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full border-2 border-gold">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full border-2 border-gold">
+                    </div>
+                    <div class="ml-6 text-left">
+                        <p class="font-semibold">Join 10,000+ Happy Patients</p>
+                        <p class="text-gold text-sm">4.9/5 average rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-gold to-gold-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Ready to Transform Your Smile?</h2>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">Book your free consultation today and discover how OrtoNutri can help you achieve the smile of your dreams.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openBookingModal()" class="bg-white text-gold hover:bg-gray-100 px-8 py-4 rounded-full font-semibold text-lg transition transform hover:scale-105 shadow-xl flex items-center justify-center">
+                    <i class="fas fa-calendar-check mr-3"></i>
+                    Book Free Consultation
+                </button>
+                <a href="https://wa.me/34961234567" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition flex items-center justify-center">
+                    <i class="fab fa-whatsapp mr-3 text-xl"></i>
+                    WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-wider">Contact Us</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-black mt-2">Get In Touch</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-gray-50 rounded-3xl p-8 lg:p-12">
+                    <h3 class="text-2xl font-bold text-black mb-6">Send Us a Message</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="+34 ...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Treatment Interest</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                                <option value="">Select a treatment</option>
+                                <option value="orthodontics">Orthodontics</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                                <option value="whitening">Teeth Whitening</option>
+                                <option value="general">General Dentistry</option>
+                                <option value="nutrition">Nutrition</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition resize-none" placeholder="Tell us about your needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white py-4 rounded-xl font-semibold text-lg transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info & Map -->
+                <div class="space-y-8">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-map-marker-alt text-gold text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-black mb-2">Visit Us</h4>
+                            <p class="text-gray-600">Calle Gran Vía, 123<br>46001 Valencia, Spain</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-phone text-gold text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-black mb-2">Call Us</h4>
+                            <p class="text-gray-600">+34 961 234 567<br>+34 600 123 456</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-envelope text-gold text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-black mb-2">Email Us</h4>
+                            <p class="text-gray-600">info@ortonutri.es<br>citas@ortonutri.es</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-clock text-gold text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-black mb-2">Opening Hours</h4>
+                            <p class="text-gray-600">Mon-Fri: 9:00-20:00<br>Sat: 9:00-14:00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="rounded-3xl overflow-hidden h-64 lg:h-80 shadow-lg">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3079.879629367088!2d-0.3785!3d39.4699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDI4JzExLjYiTiAwwrAyMic0Mi42Ilc!5e0!3m2!1sen!2ses!4v1234567890"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Logo & About -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full gradient-gold flex items-center justify-center">
+                            <i class="fas fa-tooth text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold">Orto</span><span class="text-2xl font-bold text-gold">Nutri</span>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 mb-6">Valencia's premier dental and nutrition clinic. Transforming smiles and lives since 2008.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-gold rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-gold rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-gold rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-gold rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition">About Us</a></li>
+                        <li><a href="#treatments" class="text-gray-400 hover:text-gold transition">Treatments</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-gold transition">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Treatments -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Our Treatments</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Orthodontics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Dental Implants</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Cosmetic Dentistry</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Teeth Whitening</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Nutrition Services</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-gold mt-1 mr-3"></i>
+                            <span class="text-gray-400">Calle Gran Vía, 123<br>46001 Valencia, Spain</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-gold mr-3"></i>
+                            <span class="text-gray-400">+34 961 234 567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold mr-3"></i>
+                            <span class="text-gray-400">info@ortonutri.es</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p style="color: white;"class="text-gray-400 text-sm">&copy; 2026 OrtoNutri. All rights reserved developed by Zannatul.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-gray-400 hover:text-gold text-sm transition">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-gold text-sm transition">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-gold text-sm transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/34961234567" target="_blank" class="floating-whatsapp fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- AI Chat Widget -->
+    <div id="chatWidget" class="fixed bottom-6 left-6 z-50">
+        <div id="chatBox" class="chat-widget hidden bg-white rounded-3xl shadow-2xl w-80 sm:w-96 overflow-hidden mb-4 border border-gray-100">
+            <div class="bg-gold p-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-robot text-gold"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">OrtoNutri Assistant</p>
+                        <p class="text-white/80 text-xs">Online 24/7</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white hover:bg-white/20 p-2 rounded-full transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatMessages" class="h-72 overflow-y-auto p-4 space-y-4 bg-gray-50">
+                <div class="flex">
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[80%]">
+                        <p class="text-gray-700">👋 Hello! Welcome to OrtoNutri. I'm here to help you 24/7. How can I assist you today?</p>
+                        <div class="mt-3 space-y-2">
+                            <button onclick="selectQuestion('treatments')" class="block w-full text-left px-3 py-2 bg-gold/10 hover:bg-gold/20 rounded-lg text-gold text-sm font-medium transition">
+                                📋 View our treatments
+                            </button>
+                            <button onclick="selectQuestion('prices')" class="block w-full text-left px-3 py-2 bg-gold/10 hover:bg-gold/20 rounded-lg text-gold text-sm font-medium transition">
+                                💰 Treatment prices
+                            </button>
+                            <button onclick="selectQuestion('booking')" class="block w-full text-left px-3 py-2 bg-gold/10 hover:bg-gold/20 rounded-lg text-gold text-sm font-medium transition">
+                                📅 Book an appointment
+                            </button>
+                            <button onclick="selectQuestion('contact')" class="block w-full text-left px-3 py-2 bg-gold/10 hover:bg-gold/20 rounded-lg text-gold text-sm font-medium transition">
+                                📞 Contact a human
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t bg-white">
+                <div class="flex items-center space-x-3">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm">
+                    <button onclick="sendMessage()" class="bg-gold hover:bg-gold-dark text-white w-12 h-12 rounded-xl flex items-center justify-center transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()" id="chatToggle" class="bg-gold hover:bg-gold-dark text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="booking-modal fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-black">Book Your Appointment</h3>
+                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <!-- Step Indicators -->
+                <div class="flex items-center justify-center mb-8">
+                    <div class="step-indicator active w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold bg-gold text-white" id="step1Indicator">1</div>
+                    <div class="w-16 h-1 bg-gray-200" id="step1Line"></div>
+                    <div class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold bg-gray-200 text-gray-500" id="step2Indicator">2</div>
+                    <div class="w-16 h-1 bg-gray-200" id="step2Line"></div>
+                    <div class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold bg-gray-200 text-gray-500" id="step3Indicator">3</div>
+                </div>
+                
+                <!-- Step 1: Treatment Selection -->
+                <div id="bookingStep1" class="space-y-6">
+                    <h4 class="text-xl font-semibold text-black">Select Treatment</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectTreatment('orthodontics')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-teeth text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">Orthodontics</p>
+                        </button>
+                        <button onclick="selectTreatment('implants')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-tooth text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">Implants</p>
+                        </button>
+                        <button onclick="selectTreatment('cosmetic')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-magic text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">Cosmetic</p>
+                        </button>
+                        <button onclick="selectTreatment('whitening')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-sun text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">Whitening</p>
+                        </button>
+                        <button onclick="selectTreatment('general')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-stethoscope text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">General</p>
+                        </button>
+                        <button onclick="selectTreatment('nutrition')" class="treatment-btn p-4 border-2 border-gray-200 rounded-xl hover:border-gold transition text-left">
+                            <i class="fas fa-apple-alt text-gold text-2xl mb-2"></i>
+                            <p class="font-semibold">Nutrition</p>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Date & Time -->
+                <div id="bookingStep2" class="hidden space-y-6">
+                    <h4 class="text-xl font-semibold text-black">Select Date & Time</h4>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Date</label>
+                        <input type="date" id="appointmentDate" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Available Times</label>
+                        <div class="grid grid-cols-4 gap-3" id="timeSlots">
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">9:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">10:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">11:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">12:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">15:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">16:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">17:00</button>
+                            <button class="time-slot px-4 py-2 border-2 border-gray-200 rounded-xl hover:border-gold transition text-sm font-medium">18:00</button>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button onclick="goToStep(1)" class="flex-1 py-3 border-2 border-gray-200 rounded-xl font-semibold hover:border-gold transition">Back</button>
+                        <button onclick="goToStep(3)" class="flex-1 py-3 bg-gold hover:bg-gold-dark text-white rounded-xl font-semibold transition">Continue</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Patient Info -->
+                <div id="bookingStep3" class="hidden space-y-6">
+                    <h4 class="text-xl font-semibold text-black">Your Information</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="+34 ...">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Notes (Optional)</label>
+                        <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition resize-none" placeholder="Any additional information..."></textarea>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="reminder" class="w-5 h-5 text-gold rounded border-gray-300 focus:ring-gold">
+                        <label for="reminder" class="ml-3 text-gray-700">Send me appointment reminders</label>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button onclick="goToStep(2)" class="flex-1 py-3 border-2 border-gray-200 rounded-xl font-semibold hover:border-gold transition">Back</button>
+                        <button onclick="confirmBooking()" class="flex-1 py-3 bg-gold hover:bg-gold-dark text-white rounded-xl font-semibold transition">Confirm Booking</button>
+                    </div>
+                </div>
+                
+                <!-- Success Message -->
+                <div id="bookingSuccess" class="hidden text-center py-8">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-check-circle text-green-500 text-4xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-black mb-2">Appointment Confirmed!</h4>
+                    <p class="text-gray-600 mb-6">We've sent a confirmation to your email and phone.</p>
+                    <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                        <p class="text-gray-600"><strong>Date:</strong> <span id="confirmDate">Monday, Dec 18</span></p>
+                        <p class="text-gray-600"><strong>Time:</strong> <span id="confirmTime">10:00 AM</span></p>
+                        <p class="text-gray-600"><strong>Treatment:</strong> <span id="confirmTreatment">Orthodontics</span></p>
+                    </div>
+                    <button onclick="closeBookingModal()" class="bg-gold hover:bg-gold-dark text-white px-8 py-3 rounded-xl font-semibold transition">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Chat Widget
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            const chatToggle = document.getElementById('chatToggle');
+            chatBox.classList.toggle('hidden');
+            if (!chatBox.classList.contains('hidden')) {
+                chatToggle.innerHTML = '<i class="fas fa-times text-2xl"></i>';
+            } else {
+                chatToggle.innerHTML = '<i class="fas fa-comment-dots text-2xl"></i>';
+            }
+        }
+        
+        function selectQuestion(type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            let response = '';
+            
+            switch(type) {
+                case 'treatments':
+                    response = "We offer:\n\n🦷 <strong>Orthodontics</strong> - Invisalign & braces\n🦷 <strong>Implants</strong> - Permanent tooth replacement\n✨ <strong>Cosmetic</strong> - Veneers & makeovers\n☀️ <strong>Whitening</strong> - Professional bleaching\n🏥 <strong>General</strong> - Check-ups & cleanings\n🍎 <strong>Nutrition</strong> - Diet planning\n\nWould you like to book a consultation?";
+                    break;
+                case 'prices':
+                    response = "Here are our indicative prices:\n\n• <strong>Consultation:</strong> FREE\n• <strong>Teeth Whitening:</strong> from €199\n• <strong>Invisalign:</strong> from €2,500\n• <strong>Dental Implant:</strong> from €1,200\n• <strong>Veneers:</strong> from €400/tooth\n\nPrices may vary. Book a free consultation for an exact quote!";
+                    break;
+                case 'booking':
+                    response = "Great! I can help you book an appointment. Click the button below or call us at <strong>+34 961 234 567</strong>.<br><br><button onclick='openBookingModal(); toggleChat();' class='bg-gold hover:bg-gold-dark text-white px-4 py-2 rounded-lg font-medium transition'>Book Appointment</button>";
+                    break;
+                case 'contact':
+                    response = "You can reach our team directly:\n\n📞 Phone: +34 961 234 567\n📱 WhatsApp: +34 600 123 456\n📧 Email: info@ortonutri.es\n\n<a href='https://wa.me/34961234567' target='_blank' class='inline-flex items-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-medium transition mt-2'><i class='fab fa-whatsapp mr-2'></i> Chat on WhatsApp</a>";
+                    break;
+            }
+            
+            messagesDiv.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-gold text-white rounded-2xl rounded-tr-none p-4 max-w-[80%]">
+                        <p>${type.charAt(0).toUpperCase() + type.slice(1)}</p>
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[80%]">
+                        <p class="text-gray-700">${response}</p>
+                    </div>
+                </div>
+            `;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-gold text-white rounded-2xl rounded-tr-none p-4 max-w-[80%]">
+                        <p>${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            
+            setTimeout(() => {
+                messagesDiv.innerHTML += `
+                    <div class="flex">
+                        <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[80%]">
+                            <p class="text-gray-700">Thank you for your message! Our team will get back to you shortly. In the meantime, would you like to book an appointment or speak with us on WhatsApp?</p>
+                            <div class="mt-3 flex space-x-2">
+                                <button onclick="openBookingModal(); toggleChat();" class="px-3 py-2 bg-gold hover:bg-gold-dark text-white rounded-lg text-sm font-medium transition">Book Now</button>
+                                <a href="https://wa.me/34961234567" target="_blank" class="px-3 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm font-medium transition flex items-center"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+        }
+        
+        // Booking Modal
+        let selectedTreatment = '';
+        let selectedTime = '';
+        
+        function openBookingModal(treatment = '') {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (treatment) {
+                selectTreatment(treatment);
+            }
+        }
+        
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            // Reset form
+            document.getElementById('bookingStep1').classList.remove('hidden');
+            document.getElementById('bookingStep2').classList.add('hidden');
+            document.getElementById('bookingStep3').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.add('hidden');
+            updateStepIndicators(1);
+        }
+        
+        function selectTreatment(treatment) {
+            selectedTreatment = treatment;
+            document.querySelectorAll('.treatment-btn').forEach(btn => {
+                btn.classList.remove('border-gold', 'bg-gold/5');
+            });
+            event.target.closest('.treatment-btn').classList.add('border-gold', 'bg-gold/5');
+            setTimeout(() => goToStep(2), 300);
+        }
+        
+        function goToStep(step) {
+            document.getElementById('bookingStep1').classList.add('hidden');
+            document.getElementById('bookingStep2').classList.add('hidden');
+            document.getElementById('bookingStep3').classList.add('hidden');
+            document.getElementById(`bookingStep${step}`).classList.remove('hidden');
+            updateStepIndicators(step);
+        }
+        
+        function updateStepIndicators(currentStep) {
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                if (i <= currentStep) {
+                    indicator.classList.add('bg-gold', 'text-white');
+                    indicator.classList.remove('bg-gray-200', 'text-gray-500');
+                } else {
+                    indicator.classList.remove('bg-gold', 'text-white');
+                    indicator.classList.add('bg-gray-200', 'text-gray-500');
+                }
+            }
+        }
+        
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTime = this.textContent;
+            });
+        });
+        
+        function confirmBooking() {
+            document.getElementById('bookingStep3').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.remove('hidden');
+            document.getElementById('confirmTreatment').textContent = selectedTreatment.charAt(0).toUpperCase() + selectedTreatment.slice(1);
+            document.getElementById('confirmTime').textContent = selectedTime || '10:00';
+            document.getElementById('confirmDate').textContent = document.getElementById('appointmentDate').value || 'Selected Date';
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Set minimum date for appointment booking
+        const dateInput = document.getElementById('appointmentDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
